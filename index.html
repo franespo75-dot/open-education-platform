@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Education Platform</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --dark: #172d50;
+    --background: #f1f5f9;
+    --text: #17233c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 28px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+
+.hero {
+    padding: 30px 0;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 20px;
+}
+
+.card, .workspace {
+    background: white;
+    border: 1px solid #dbe3ee;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.card h3 {
+    margin-top: 8px;
+}
+
+.emoji {
+    font-size: 34px;
+}
+
+.workspace {
+    margin-top: 24px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #d97706;
+    outline-offset: 3px;
+}
+
+select, input {
+    padding: 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 5px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.task {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.task input {
+    width: 100px;
+}
+
+#feedback {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #475569;
+    padding: 30px;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media print {
+    header, footer, .hero, .tools,
+    .settings, .controls, #feedback,
+    #workspace-title {
+        display: none !important;
+    }
+
+    body, .workspace {
+        background: white;
+        border: none;
+    }
+
+    main {
+        padding: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Open Education Platform</h1>
+    <p>Open Source · Education for Everyone · v0.1</p>
+</header>
+
+<main>
+
+<section class="hero">
+    <h2>Bildung für alle.</h2>
+    <p>
+        Kostenlose digitale Bildungswerkzeuge
+        für Lehrkräfte und Lernende.
+    </p>
+</section>
+
+<section class="tools">
+
+    <article class="card">
+        <span class="emoji">📝</span>
+        <h3>Arbeitsblatt-Generator</h3>
+        <p>
+            Individuelle Mathematikaufgaben
+            erstellen und ausdrucken.
+        </p>
+        <button onclick="setMode('worksheet')">
+            Arbeitsblatt erstellen
+        </button>
+    </article>
+
+    <article class="card">
+        <span class="emoji">🧠</span>
+        <h3>Interaktives Mathe-Quiz</h3>
+        <p>
+            Rechenaufgaben lösen und
+            Antworten direkt überprüfen.
+        </p>
+        <button onclick="setMode('quiz')">
+            Quiz starten
+        </button>
+    </article>
+
+</section>
+
+<section class="workspace" id="workspace">
+
+    <h2 id="workspace-title">
+        Arbeitsblatt-Generator
+    </h2>
+
+    <div class="settings">
+
+        <label for="operation">Rechenart</label>
+        <select id="operation">
+            <option value="add">Addition</option>
+            <option value="subtract">Subtraktion</option>
+            <option value="multiply">Multiplikation</option>
+            <option value="divide">Division</option>
+        </select>
+
+        <label for="difficulty">Schwierigkeit</label>
+        <select id="difficulty">
+            <option value="10">Leicht</option>
+            <option value="20">Mittel</option>
+            <option value="100">Schwer</option>
+        </select>
+
+        <label for="count">Anzahl der Aufgaben</label>
+        <select id="count">
+            <option value="5">5 Aufgaben</option>
+            <option value="10" selected>10 Aufgaben</option>
+            <option value="15">15 Aufgaben</option>
+            <option value="20">20 Aufgaben</option>
+        </select>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="generateTasks()">
+            Aufgaben generieren
+        </button>
+
+        <button id="solutions-button"
+                onclick="showSolutions()" hidden>
+            Lösungen anzeigen
+        </button>
+
+        <button id="check-button"
+                onclick="checkAnswers()" hidden>
+            Antworten prüfen
+        </button>
+
+        <button id="print-button"
+                onclick="window.print()" hidden>
+            Drucken / PDF
+        </button>
+    </div>
+
+    <div id="output"></div>
+
+    <div id="feedback" role="status"
+         aria-live="polite"></div>
+
+</section>
+
+</main>
+
+<footer>
+    Open Education Platform · Version 0.1
+    <br>
+    MIT License · Keine Anmeldung erforderlich
+    <br>
+    Aufgaben werden lokal im Browser erzeugt.
+    <br>
+    <a href="https://github.com/franespo75-dot/open-education-platform">
+        Quellcode auf GitHub
+    </a>
+</footer>
+
+<script>
+"use strict";
+
+let mode = "worksheet";
+let tasks = [];
+let solutionsVisible = false;
+
+function get(id) {
+    return document.getElementById(id);
+}
+
+function randomNumber(max) {
+    return Math.floor(Math.random() * max) + 1;
+}
+
+function setMode(newMode) {
+    mode = newMode;
+    tasks = [];
+    solutionsVisible = false;
+
+    get("workspace-title").textContent =
+        mode === "quiz"
+        ? "Interaktives Mathe-Quiz"
+        : "Arbeitsblatt-Generator";
+
+    get("output").replaceChildren();
+    get("feedback").textContent = "";
+
+    updateButtons();
+
+    get("workspace").scrollIntoView({
+        block: "start"
+    });
+
+    get("operation").focus();
+}
+
+function updateButtons() {
+    const empty = tasks.length === 0;
+
+    get("solutions-button").hidden =
+        empty || mode !== "worksheet";
+
+    get("check-button").hidden =
+        empty || mode !== "quiz";
+
+    get("print-button").hidden =
+        empty || mode !== "worksheet";
+
+    get("solutions-button").textContent =
+        solutionsVisible
+        ? "Lösungen ausblenden"
+        : "Lösungen anzeigen";
+}
+
+function generateTasks() {
+    const operation = get("operation").value;
+    const max = Number(get("difficulty").value);
+    const count = Number(get("count").value);
+
+    tasks = [];
+    solutionsVisible = false;
+
+    for (let i = 0; i < count; i++) {
+
+        let a = randomNumber(max);
+        let b = randomNumber(max);
+        let question;
+        let answer;
+
+        switch (operation) {
+
+            case "add":
+                question = `${a} + ${b}`;
+                answer = a + b;
+                break;
+
+            case "subtract":
+                if (b > a) {
+                    [a, b] = [b, a];
+                }
+                question = `${a} − ${b}`;
+                answer = a - b;
+                break;
+
+            case "multiply":
+                question = `${a} × ${b}`;
+                answer = a * b;
+                break;
+
+            case "divide":
+                question = `${a * b} ÷ ${b}`;
+                answer = a;
+                break;
+        }
+
+        tasks.push({ question, answer });
+    }
+
+    renderTasks();
+    updateButtons();
+
+    get("feedback").textContent =
+        `${count} Aufgaben wurden erstellt.`;
+}
+
+function renderTasks() {
+    const output = get("output");
+    output.replaceChildren();
+
+    const heading = document.createElement("h3");
+
+    heading.textContent =
+        mode === "quiz"
+        ? "Deine Quiz-Aufgaben"
+        : "Mathematik-Arbeitsblatt";
+
+    output.appendChild(heading);
+
+    if (mode === "worksheet") {
+        const details = document.createElement("p");
+
+        details.textContent =
+            "Name: __________________ Datum: __________";
+
+        output.appendChild(details);
+    }
+
+    tasks.forEach((task, index) => {
+
+        const row = document.createElement("div");
+        row.className = "task";
+
+        const question = document.createElement("span");
+
+        question.textContent =
+            `${index + 1}. ${task.question} = `;
+
+        row.appendChild(question);
+
+        if (mode === "quiz") {
+
+            const input = document.createElement("input");
+
+            input.type = "number";
+            input.id = `answer-${index}`;
+
+            input.setAttribute(
+                "aria-label",
+                `Antwort auf Aufgabe ${index + 1}: ${task.question}`
+            );
+
+            row.appendChild(input);
+
+            const result = document.createElement("span");
+            result.id = `result-${index}`;
+            row.appendChild(result);
+
+        } else {
+
+            const answer = document.createElement("span");
+
+            answer.textContent = solutionsVisible
+                ? task.answer
+                : "____________";
+
+            row.appendChild(answer);
+        }
+
+        output.appendChild(row);
+    });
+}
+
+function showSolutions() {
+    solutionsVisible = !solutionsVisible;
+    renderTasks();
+    updateButtons();
+}
+
+function checkAnswers() {
+    let correct = 0;
+
+    tasks.forEach((task, index) => {
+
+        const input = get(`answer-${index}`);
+        const result = get(`result-${index}`);
+
+        if (input.value.trim() === "") {
+
+            result.textContent = " — Noch nicht beantwortet";
+            result.style.color = "#475569";
+
+        } else if (Number(input.value) === task.answer) {
+
+            correct++;
+            result.textContent = " ✓ Richtig";
+            result.style.color = "#166534";
+
+        } else {
+
+            result.textContent = " — Versuche es erneut";
+            result.style.color = "#b91c1c";
+        }
+    });
+
+    const percent = Math.round(
+        correct / tasks.length * 100
+    );
+
+    get("feedback").textContent =
+        `${correct} von ${tasks.length} richtig (${percent} %).`;
+}
+
+</script>
+
+</body>
+</html>
